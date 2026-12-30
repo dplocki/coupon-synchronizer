@@ -24,7 +24,11 @@ dev = [
 
 [tool.pylint.main]
 py-version = "3.14"
-source-roots = ["src"]
+source-roots = ["src", "tests"]
 
 [tool.pylint.messages_control]
-disable = ["missing-module-docstring"]
+disable = [
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "missing-module-docstring",
+]
