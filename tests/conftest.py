@@ -1,11 +1,16 @@
 from pathlib import Path
 import pytest
+from coupon_synchronizer.main import run_coupon_synchronizer
 
 
 class AppEnvironment:
     def __init__(self, start_directory: Path):
+        self.start_directory = start_directory
         self.input_dir = start_directory / "input"
+        self.input_dir.mkdir()
+
         self.coupons_dir = start_directory / "coupons"
+        self.coupons_dir.mkdir()
 
     def input_files(self) -> list[Path]:
         return sorted(self.input_dir.iterdir())
@@ -22,7 +27,7 @@ class AppEnvironment:
         return file
 
     def run(self):
-        raise NotImplementedError("run() must be implemented")
+        run_coupon_synchronizer(self.start_directory)
 
 
 @pytest.fixture
