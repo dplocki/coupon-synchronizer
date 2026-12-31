@@ -57,5 +57,11 @@ def generate_random_int(start: int = 4, end: int = 7) -> int:
     return randrange(start, end)
 
 
-def random_coupon_name() -> str:
-    return f"{generate_random_string()}_{generate_random_int(1, 3) * 100}.00PLN"
+def create_coupon_name(name: str = None, value: int = None) -> str:
+    if name is None:
+        name = generate_random_string()
+
+    if value is None:
+        value = generate_random_int(1, 3) * 100
+
+    return f"{name}_{value}.00PLN"

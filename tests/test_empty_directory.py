@@ -1,4 +1,4 @@
-from conftest import random_coupon_name
+from conftest import create_coupon_name
 
 
 def test_empty_input_directory_no_changes(env):
@@ -10,9 +10,9 @@ def test_empty_input_directory_no_changes(env):
 
 def test_empty_input_directory_not_empty_base_no_changes(env):
     entry_base = env.add_coupon_files([
-        random_coupon_name(),
-        random_coupon_name(),
-        random_coupon_name(),
+        create_coupon_name(),
+        create_coupon_name(),
+        create_coupon_name(),
     ])
 
     env.run()
