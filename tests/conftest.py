@@ -1,5 +1,10 @@
+from collections.abc import Iterable
 from pathlib import Path
+from random import choice, randrange
+from string import ascii_letters
+
 import pytest
+
 from coupon_synchronizer.main import run_coupon_synchronizer
 
 
@@ -20,16 +25,37 @@ class AppEnvironment:
 
     def add_input_file(self, name: str, value: int, currency: str) -> Path:
         file = self.input_dir / f'{name}_{value:.2f}{currency}'
+        file.write_text("")
         return file
 
     def add_coupon_file(self, name: str, value: int, currency: str) -> Path:
         file = self.coupons_dir / f'{name}_{value:.2f}{currency}'
+        file.write_text("")
         return file
 
+    def add_coupon_files(self, filenames: Iterable[str]) -> list[Path]:
+        for filename in filenames:
+            file = self.coupons_dir / filename
+            file.write_text("")
+
+        return self.coupons_files()
+
     def run(self):
-        run_coupon_synchronizer(self.start_directory)
+        return run_coupon_synchronizer(self.start_directory)
 
 
 @pytest.fixture
 def env(tmp_path) -> AppEnvironment:
     return AppEnvironment(tmp_path)
+
+
+def generate_random_string(length: int = 7) -> str:
+    return "".join(choice(ascii_letters) for _ in range(length))
+
+
+def generate_random_int(start: int = 4, end: int = 7) -> int:
+    return randrange(start, end)
+
+
+def random_coupon_name() -> str:
+    return f"{generate_random_string()}_{generate_random_int(1, 3) * 100}.00PLN"
