@@ -33,6 +33,13 @@ class AppEnvironment:
         file.write_text("")
         return file
 
+    def add_input_files(self, filenames: Iterable[str]) -> list[Path]:
+        for filename in filenames:
+            file = self.input_dir / filename
+            file.write_text("")
+
+        return self.input_files()
+
     def add_coupon_files(self, filenames: Iterable[str]) -> list[Path]:
         for filename in filenames:
             file = self.coupons_dir / filename
@@ -41,7 +48,7 @@ class AppEnvironment:
         return self.coupons_files()
 
     def run(self):
-        return run_coupon_synchronizer(self.start_directory)
+        return run_coupon_synchronizer(self.coupons_dir, self.input_dir)
 
 
 @pytest.fixture

@@ -3,9 +3,10 @@ import sys
 from pathlib import Path
 
 
-def run_coupon_synchronizer(directory: Path):
-    print(directory)
+def run_coupon_synchronizer(coupons_dir: Path, input_dir: Path):
+    pass
 
 
 if __name__ == "__main__":
-    sys.exit(run_coupon_synchronizer(Path.cwd()))
+    cwd = Path.cwd()
+    sys.exit(run_coupon_synchronizer(cwd / "coupons", cwd / "input"))
