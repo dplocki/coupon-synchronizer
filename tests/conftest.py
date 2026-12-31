@@ -17,11 +17,11 @@ class AppEnvironment:
         self.coupons_dir = start_directory / "coupons"
         self.coupons_dir.mkdir()
 
-    def input_files(self) -> list[Path]:
-        return sorted(self.input_dir.iterdir())
+    def input_files(self) -> list[str]:
+        return sorted(p.name for p in self.input_dir.iterdir() if p.is_file())
 
-    def coupons_files(self) -> list[Path]:
-        return sorted(self.coupons_dir.iterdir())
+    def coupons_files(self) -> list[str]:
+        return sorted(p.name for p in self.coupons_dir.iterdir() if p.is_file())
 
     def add_input_file(self, name: str, value: int, currency: str) -> Path:
         file = self.input_dir / f'{name}_{value:.2f}{currency}'
@@ -71,4 +71,4 @@ def create_coupon_name(name: str = None, value: int = None) -> str:
     if value is None:
         value = generate_random_int(1, 3) * 100
 
-    return f"{name}_{value}.00PLN"
+    return f"{name}_{value},00PLN.pdf"
